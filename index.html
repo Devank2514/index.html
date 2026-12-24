@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+</head>
+
+<body>
+
+    <div id="registration">
+
+        <h1>Student Registration Form</h1>
+
+        <form id="studentForm" onsubmit="showDetails(event)">
+
+            Name:
+            <input type="text" id="name" required>
+            <br><br>
+
+            Email:
+            <input type="email" id="email" required>
+            <br><br>
+
+            Mobile Number:
+            <input type="tel" id="mobile" required>
+            <br><br>
+
+            Date of Birth:
+            <input type="date" id="dob" required>
+            <br><br>
+
+            Gender:
+            <input type="radio" name="gender" value="Male" required> Male
+            <input type="radio" name="gender" value="Female"> Female
+            <input type="radio" name="gender" value="Other"> Other
+            <br><br>
+
+            Address:
+            <textarea id="address" rows="4" cols="30"></textarea>
+            <br><br>
+
+            City:
+            <input type="text" id="city">
+            <br><br>
+
+            State:
+            <input type="text" id="state">
+            <br><br>
+
+            Pin Code:
+            <input type="number" id="pincode">
+            <br><br>
+
+            Course:
+            <select id="course" required>
+                <option value="">Select Course</option>
+                <option>B.Tech</option>
+                <option>BBA</option>
+                <option>B.Com</option>
+                <option>B.Sc</option>
+                <option>BA</option>
+                <option>MCA</option>
+            </select>
+            <br><br>
+
+            Hobbies:
+            <input type="checkbox" name="hobby" value="Reading"> Reading
+            <input type="checkbox" name="hobby" value="Sports"> Sports
+            <input type="checkbox" name="hobby" value="Music"> Music
+            <br><br>
+
+            <input type="submit" value="Register">
+            <input type="reset" value="Reset">
+
+        </form>
+
+    </div>
+
+
+    <div id="details" hidden>
+
+        <h1>Registration Successful!</h1>
+
+        <h2>Student Details</h2>
+
+        <p>Name: <span id="showName"></span></p>
+
+        <p>Email: <span id="showEmail"></span></p>
+
+        <p>Mobile Number: <span id="showMobile"></span></p>
+
+        <p>Date of Birth: <span id="showDob"></span></p>
+
+        <p>Gender: <span id="showGender"></span></p>
+
+        <p>Address: <span id="showAddress"></span></p>
+
+        <p>City: <span id="showCity"></span></p>
+
+        <p>State: <span id="showState"></span></p>
+
+        <p>Pin Code: <span id="showPincode"></span></p>
+
+        <p>Course: <span id="showCourse"></span></p>
+
+        <p>Hobbies: <span id="showHobbies"></span></p>
+
+        <button onclick="goBack()">Back</button>
+
+    </div>
+
+
+    <script>
+
+        function showDetails(event) {
+
+            event.preventDefault();
+
+            document.getElementById("showName").textContent =
+            document.getElementById("name").value;
+
+            document.getElementById("showEmail").textContent =
+            document.getElementById("email").value;
+
+            document.getElementById("showMobile").textContent =
+            document.getElementById("mobile").value;
+
+            document.getElementById("showDob").textContent =
+            document.getElementById("dob").value;
+
+            let gender = document.querySelector(
+                'input[name="gender"]:checked'
+            ).value;
+
+            document.getElementById("showGender").textContent = gender;
+
+            document.getElementById("showAddress").textContent =
+            document.getElementById("address").value;
+
+            document.getElementById("showCity").textContent =
+            document.getElementById("city").value;
+
+            document.getElementById("showState").textContent =
+            document.getElementById("state").value;
+
+            document.getElementById("showPincode").textContent =
+            document.getElementById("pincode").value;
+
+            document.getElementById("showCourse").textContent =
+            document.getElementById("course").value;
+
+            let hobbies = document.querySelectorAll(
+                'input[name="hobby"]:checked'
+            );
+
+            let hobbyList = [];
+
+            hobbies.forEach(function(item) {
+                hobbyList.push(item.value);
+            });
+
+            document.getElementById("showHobbies").textContent =
+            hobbyList.join(", ") || "Not Selected";
+
+            document.getElementById("registration").hidden = true;
+
+            document.getElementById("details").hidden = false;
+        }
+
+        function goBack() {
+
+            document.getElementById("details").hidden = true;
+
+            document.getElementById("registration").hidden = false;
+
+        }
+
+    </script>
+
+</body>
+</html>
